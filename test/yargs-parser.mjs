@@ -258,6 +258,34 @@ describe('yargs-parser', function () {
     });
   });
 
+  it('should set a short array option to an empty string when a trailing equals sign supplies no value', function () {
+    parser(['-o='], {alias: {o: 'opt'}, array: 'o'}).should.deep.equal({
+      _: [],
+      o: [''],
+      opt: [''],
+    });
+  });
+
+  it('should set a long array option to an empty string when a trailing equals sign supplies no value', function () {
+    parser(['--opt='], {alias: {o: 'opt'}, array: 'o'}).should.deep.equal({
+      _: [],
+      o: [''],
+      opt: [''],
+    });
+  });
+
+  it('should set a long array option to an empty string overwriting default when a trailing equals sign supplies no value', function () {
+    parser(
+      ['--opt='],
+      {alias: {o: 'opt'}, array: 'o'},
+      {defaults: {opt: ['default']}},
+    ).should.deep.equal({
+      _: [],
+      o: [''],
+      opt: [''],
+    });
+  });
+
   it('should not set the next value as the value of a short option if that option is explicitly defined as a boolean', function () {
     const parse = parser(['-t', 'moo'], {
       boolean: 't',
