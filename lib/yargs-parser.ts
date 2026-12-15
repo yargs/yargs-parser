@@ -585,7 +585,7 @@ export class YargsParser {
       argAfterEqualSign?: string,
     ): number {
       let argsToSet = [];
-      let next = argAfterEqualSign || args[i + 1];
+      let next = argAfterEqualSign ?? args[i + 1];
       // If both array and nargs are configured, enforce the nargs count:
       const nargsCount = checkAllAliases(key, flags.nargs);
 
