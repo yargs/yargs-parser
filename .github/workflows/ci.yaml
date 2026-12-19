@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: node --version
-      - run: npm ci --engine-strict
+      - run: npm ci # engine not strict because updated puppeteer requires node 22, add back --engine-strict when drop node 20
         env:
           PUPPETEER_SKIP_DOWNLOAD: true
       - run: npm test
