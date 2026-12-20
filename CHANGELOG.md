@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [23.0.0-alpha.0](https://github.com/yargs/yargs-parser/compare/v22.0.1...v23.0.0-alpha.0) (2026-12-20)
+
+
+### Features
+
+* support single dash as option value for long option ([#472](https://github.com/yargs/yargs-parser/issues/472)) ([fa22d79](https://github.com/yargs/yargs-parser/commit/fa22d79ff24b408320e09ec3a3bf297aad42e86c))
+
 ## [22.0.1](https://github.com/yargs/yargs-parser/compare/yargs-parser-v22.0.0...yargs-parser-v22.0.1) (2026-12-15)
 
 
