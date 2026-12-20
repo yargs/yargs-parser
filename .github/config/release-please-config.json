@@ -6,7 +6,7 @@
       "versioning": "prerelease",
       "prerelease": true,
       "prerelease-type": "alpha",
-      "include-component-in-tag": false,
+      "include-component-in-tag": false
     }
   }
 }
