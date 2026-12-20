@@ -6,41 +6,56 @@ on:
     types: [ assigned, opened, synchronize, reopened, labeled ]
 name: ci
 jobs:
-  test:
+  test-release-nodes:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [20, 22, 24]
+        node: [20, 22, 24, 26]
     steps:
-      - uses: actions/checkout@v1
-      - uses: actions/setup-node@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
       - run: node --version
-      - run: npm install
+      - run: npm ci # engine not strict because updated puppeteer requires node 22, add back --engine-strict when drop node 20
         env:
           PUPPETEER_SKIP_DOWNLOAD: true
       - run: npm test
       - run: npm run check
+  test-newest-node:
+    runs-on: ubuntu-latest
+    # Node 27 is initially alpha and may break for reasons beyond our control. Run the test but do not fail the workflow.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 27
+          allow-alpha: true
+      - run: node --version
+      - run: npm ci
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: true
+      - run: npm test
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
-      - run: npm install
+          node-version: 24
+      - run: npm ci
         env:
           PUPPETEER_SKIP_DOWNLOAD: true
       - run: npm test
   coverage:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
-      - run: npm install
+          node-version: 24
+      - run: npm ci
         env:
           PUPPETEER_SKIP_DOWNLOAD: true
       - run: npm test
@@ -48,15 +63,15 @@ jobs:
   deno:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
-      - run: npm install
+          node-version: 24
+      - run: npm ci
         env:
           PUPPETEER_SKIP_DOWNLOAD: true
       - run: npm run compile
-      - uses: denolib/setup-deno@v2
+      - uses: denolib/setup-deno@4df079f84f6c4ef488b04806df9af59e51d09bfb # v2.3.0
         with:
           deno-version: v1.x
       - run: |
@@ -67,18 +82,21 @@ jobs:
   browser:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
-      - run: npm install
+          node-version: 24
+      - run: npm ci
+        # with puppeteer!
       - run: npm run test:browser
   typescript:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
-      - run: npm install
+          node-version: 24
+      - run: npm ci
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: true
       - run: npm run test:typescript

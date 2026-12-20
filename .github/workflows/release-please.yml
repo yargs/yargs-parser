@@ -1,46 +1,33 @@
 on:
-   push:
+  push:
      branches:
        - main
+  workflow_dispatch:
 name: release-please
+permissions: {}
 jobs:
   release-please:
+    permissions:
+      contents: write # to create release commit (google-github-actions/release-please-action)
+      pull-requests: write # to create release PR (google-github-actions/release-please-action)
+      id-token: write # required for OIDC for publish
     runs-on: ubuntu-latest
     steps:
-      - uses: google-github-actions/release-please-action@v3
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         id: release
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          command: manifest
-          default-branch: main
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: ${{ steps.release.outputs.release_created }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
-      - run: npm install
+          node-version: 24
+        if: ${{ steps.release.outputs.release_created }}
+      - run: npm ci
         env:
           PUPPETEER_SKIP_DOWNLOAD: true
+        if: ${{ steps.release.outputs.release_created }}
       - run: npm run compile
-      - name: push Deno release
-        run: |
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git remote add gh-token "https://${{ secrets.GITHUB_TOKEN}}@github.com/yargs/yargs-parser.git"
-          git checkout -b deno
-          git add -f build
-          git commit -a -m 'chore: ${{ steps.release.outputs.tag_name }} release'
-          git push origin +deno
-          git tag -a ${{ steps.release.outputs.tag_name }}-deno -m 'chore: ${{ steps.release.outputs.tag_name }} release'
-          git push origin ${{ steps.release.outputs.tag_name }}-deno
-        if: ${{ steps.release.outputs.releases_created }}
-      - uses: actions/setup-node@v1
-        with:
-          node-version: 22
-          registry-url: 'https://external-dot-oss-automation.appspot.com/'
-        if: ${{ steps.release.outputs.releases_created }}
-      - run: npm install
-        if: ${{ steps.release.outputs.releases_created }}
-      - run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_MONOREPO_TOKEN}}
-        if: ${{ steps.release.outputs.releases_created }}
+        if: ${{ steps.release.outputs.release_created }}
+      - run: npm stage publish --provenance
+        if: ${{ steps.release.outputs.release_created }}
