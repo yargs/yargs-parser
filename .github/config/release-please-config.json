@@ -1,6 +1,5 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
-  "last-release-sha": "ba35e0c615e0af802d663b67caf60d8282d34423",
   "packages": {
     ".": {
       "release-type": "node",
@@ -8,7 +7,6 @@
       "prerelease": true,
       "prerelease-type": "alpha",
       "include-component-in-tag": false,
-      "release-as": "23.0.0-alpha.0"
     }
   }
 }
