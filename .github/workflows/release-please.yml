@@ -1,7 +1,7 @@
 on:
   push:
      branches:
-       - main
+       - 23.x.x # also have alpha configuration in release-please-config.json, and "--tag next" in publish below
   workflow_dispatch:
 name: release-please
 permissions: {}
@@ -17,6 +17,9 @@ jobs:
         id: release
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          target-branch: ${{ github.ref_name }}
+          config-file: .github/config/release-please-config.json
+          manifest-file: .github/config/release-please-manifest.json
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: ${{ steps.release.outputs.release_created }}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -29,5 +32,5 @@ jobs:
         if: ${{ steps.release.outputs.release_created }}
       - run: npm run compile
         if: ${{ steps.release.outputs.release_created }}
-      - run: npm stage publish --provenance
+      - run: npm stage publish --provenance --tag next
         if: ${{ steps.release.outputs.release_created }}

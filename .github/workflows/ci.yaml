@@ -2,6 +2,7 @@ on:
   push:
     branches:
       - main
+      - 23.x.x
   pull_request:
     types: [ assigned, opened, synchronize, reopened, labeled ]
 name: ci
