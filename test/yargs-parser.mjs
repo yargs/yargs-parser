@@ -3984,6 +3984,16 @@ describe('yargs-parser', function () {
     argv.foo.should.equal('33e99999');
   });
 
+  it('does not magically convert hexadecimal strings larger than Number.MAX_SAFE_INTEGER', () => {
+    const argv = parser(['--foo', '0x20000000000000']);
+    argv.foo.should.equal('0x20000000000000');
+  });
+
+  it('converts hexadecimal strings up to Number.MAX_SAFE_INTEGER', () => {
+    const argv = parser(['--foo', '0x1FFFFFFFFFFFFF']);
+    argv.foo.should.equal(Number.MAX_SAFE_INTEGER);
+  });
+
   it('converts numeric options larger than Number.MAX_SAFE_INTEGER to number', () => {
     const argv = parser(['--foo', '93940495950949399948393'], {
       number: ['foo'],
