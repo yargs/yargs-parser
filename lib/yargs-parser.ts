@@ -775,7 +775,7 @@ export class YargsParser {
         const shouldCoerceNumber =
           looksLikeNumber(value) &&
           configuration['parse-numbers'] &&
-          Number.isSafeInteger(Math.floor(parseFloat(`${value}`)));
+          Number.isSafeInteger(Math.floor(Number(value)));
         if (
           shouldCoerceNumber ||
           (!isUndefined(value) && checkAllAliases(key, flags.numbers))
