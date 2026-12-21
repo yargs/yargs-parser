@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [22.0.2](https://github.com/yargs/yargs-parser/compare/yargs-parser-v22.0.1...yargs-parser-v22.0.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* do not automatically convert hex arguments to numbers if larger than MAX_SAFE_INTEGER ([#584](https://github.com/yargs/yargs-parser/issues/584)) ([cd9807b](https://github.com/yargs/yargs-parser/commit/cd9807bd36343ae565fed0a463b4679a4183fd8d))
+
 ## [22.0.1](https://github.com/yargs/yargs-parser/compare/yargs-parser-v22.0.0...yargs-parser-v22.0.1) (2026-12-15)
 
 
