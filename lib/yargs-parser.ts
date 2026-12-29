@@ -695,14 +695,20 @@ export class YargsParser {
         !checkAllAliases(key, flags.arrays)
       ) {
         const keys = [key].concat(flags.aliases[key] || []);
+        const normalize = (value: any) =>
+          typeof value === 'string' ? mixin.normalize(value) : value;
         keys.forEach(function (key) {
+          // a repeated option already has its accessor, which can't be redefined
+          if (Object.prototype.hasOwnProperty.call(argvReturn, key)) return;
           Object.defineProperty(argvReturn, key, {
             enumerable: true,
             get() {
               return val;
             },
             set(value) {
-              val = typeof value === 'string' ? mixin.normalize(value) : value;
+              val = Array.isArray(value)
+                ? value.map(normalize)
+                : normalize(value);
             },
           });
         });

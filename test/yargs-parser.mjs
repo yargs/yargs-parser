@@ -461,6 +461,27 @@ describe('yargs-parser', function () {
       a.should.have.property('save').and.deep.equal(expected);
     });
 
+    it('should normalize every value when the option is repeated', function () {
+      const dir = name => ['', name, 'x', '..'].join(path.sep);
+      const a = parser(['-s', dir('a'), '--save', dir('b')], {
+        alias: {
+          s: ['save'],
+        },
+        normalize: 's',
+      });
+      const expected = [path.join(path.sep, 'a'), path.join(path.sep, 'b')];
+      a.should.have.property('s').and.deep.equal(expected);
+      a.should.have.property('save').and.deep.equal(expected);
+    });
+
+    it('should keep the last value of a repeated normalized option', function () {
+      const a = parser(['-s', 'a/../b', '-s', 'c/../d'], {
+        normalize: 's',
+        configuration: {'duplicate-arguments-array': false},
+      });
+      a.should.have.property('s', 'd');
+    });
+
     it('should allow normalized keys to be enumerated', () => {
       const a = parser(['-s', ['', 'tmp', '..', ''].join(path.sep)], {
         alias: {
